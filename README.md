@@ -2,7 +2,13 @@
 
 Plate&Go helps drivers solve everyday car problems through the license plate. Find any car by its plate number, let the owner know about a problem (your car is blocked, their lights are on, a child was left inside), talk to them in real time by chat or voice call, and ask nearby volunteers for roadside help.
 
-This repository contains the **front end**, written in HTML, CSS and vanilla JavaScript. The complete project, front end and Node.js back end, is in the team repository **[karammhajne/platego](https://github.com/karammhajne/platego)**.
+This repository contains the **front end**, written in HTML, CSS and vanilla JavaScript.
+
+| | |
+| --- | --- |
+| Live app | [platego.netlify.app](https://platego.netlify.app) |
+| Back end | [AtheerAzaizeh/backend-platego](https://github.com/AtheerAzaizeh/backend-platego) |
+| Team repository | [karammhajne/platego](https://github.com/karammhajne/platego) |
 
 ---
 
@@ -23,8 +29,8 @@ This repository contains the **front end**, written in HTML, CSS and vanilla Jav
 | Part | Technologies |
 | --- | --- |
 | Front end (this repo) | HTML5, CSS3 (responsive, media queries), vanilla JavaScript (ES6+), Leaflet, Socket.IO client, WebRTC |
-| Back end ([team repo](https://github.com/karammhajne/platego)) | Node.js, Express, MongoDB with Mongoose, Socket.IO, JSON Web Tokens, bcrypt |
-| Hosting | Back end on Render |
+| Back end ([backend-platego](https://github.com/AtheerAzaizeh/backend-platego)) | Node.js, Express, MongoDB with Mongoose, Socket.IO, JSON Web Tokens, bcrypt |
+| Hosting | Front end on Netlify, back end on Render |
 
 ## Pages
 
@@ -42,23 +48,24 @@ This repository contains the **front end**, written in HTML, CSS and vanilla Jav
 
 ## Running locally
 
-1. **Start the back end** from the [team repository](https://github.com/karammhajne/platego):
+1. **Start the back end** from [backend-platego](https://github.com/AtheerAzaizeh/backend-platego):
 
    ```bash
-   git clone https://github.com/karammhajne/platego.git
-   cd platego/backend
+   git clone https://github.com/AtheerAzaizeh/backend-platego.git
+   cd backend-platego
    npm install
    ```
 
-   Create `backend/.env`:
+   Create `.env`:
 
    ```env
    MONGO_URI=<your MongoDB connection string>
    JWT_SECRET=<any long random string>
+   FRONTEND_URL=<the origin you serve this folder from, e.g. http://localhost:5500>
    PORT=3000
    ```
 
-   Then run `node server.js`.
+   Then run `npm run dev`.
 
 2. **Point this front end at the back end** in `js/config.js`:
 
